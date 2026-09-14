@@ -1,0 +1,37 @@
+.env
+.env.production
+*.env.local
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+data/
+*.db
+*.egg-info/
+coverage.xml
+htmlcov/
+.coverage
+frontend/dist/
+tmp/
+output/
+docs/密码.txt
+*.tar.gz
+
+# Local dependencies, secrets, and generated documents
+.env.*
+!.env.example
+!.env.production.example
+node_modules/
+*.log
+*.db-*
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+
+# Local artifact generation and document tooling
+/artifacts/
+/tools/build_project_design_doc.py
+/tools/build_interview_compass_handbook.py
+/tools/make_handbook_contact_sheets.py

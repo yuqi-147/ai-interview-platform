@@ -1,0 +1,4 @@
+# 功能：忽略依赖、构建产物与本地环境变量。
+node_modules
+dist
+.env.local

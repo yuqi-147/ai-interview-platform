@@ -1,0 +1,5 @@
+# 功能：缩小前端镜像构建上下文。
+node_modules
+dist
+.git
+.env.local

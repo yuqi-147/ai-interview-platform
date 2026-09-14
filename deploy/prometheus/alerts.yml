@@ -1,0 +1,38 @@
+groups:
+  - name: interview-compass
+    rules:
+      - alert: ApiHighErrorRate
+        expr: |
+          sum(rate(ai_http_requests_total{status=~"5.."}[5m]))
+          / clamp_min(sum(rate(ai_http_requests_total[5m])), 0.001) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "API 5xx 错误率连续 5 分钟超过 5%"
+
+      - alert: LlmHighErrorRate
+        expr: |
+          sum(rate(ai_llm_requests_total{status!="success"}[10m]))
+          / clamp_min(sum(rate(ai_llm_requests_total[10m])), 0.001) > 0.10
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "LLM 错误率连续 5 分钟超过 10%"
+
+      - alert: CeleryTaskFailures
+        expr: sum(increase(ai_celery_tasks_total{status="failure"}[10m])) > 2
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Celery 在 10 分钟内出现多次失败"
+
+      - alert: PrometheusTargetDown
+        expr: up{job=~"interview-api|interview-worker"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "面试平台监控目标不可达"

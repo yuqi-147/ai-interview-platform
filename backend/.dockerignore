@@ -1,0 +1,10 @@
+# 功能：排除本地密钥、虚拟环境、测试缓存与运行时上传文件，缩小后端镜像构建上下文。
+.env
+.venv
+__pycache__
+.pytest_cache
+.ruff_cache
+*.py[cod]
+data
+migrations/__pycache__
+tests
